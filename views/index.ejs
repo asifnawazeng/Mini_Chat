@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Whatsapp</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <h1>All chats are here!</h1>
+
+    <form action="/chats/new" method="get">
+        <button>New Chat</button>
+    </form>
+    <br>
+
+    <% chats.forEach(chat=> { %>
+        <div class="chat">
+            <p>From: <%= chat.from %>
+            </p>
+            <div class="msg">
+                <p>
+                    <%= chat.msg %>
+                </p>
+
+                <form action="/chats/<%=chat.id%>/edit" method="get" style="display: inline-block;">
+                    <button>edit</button>
+                </form>
+                <form action="/chats/<%=chat.id%>?_method=DELETE" method="post" style="display: inline-block;">
+                    <button>Delete</button>
+                </form>
+            </div>
+
+
+
+
+
+            <p>To: <%= chat.to %>
+            </p>
+            <p>
+                <%= chat.created_at.toLocaleTimeString("en-PK", { hour: "2-digit" , minute: "2-digit" }) %>
+                    <br>
+                    <%= chat.created_at.toLocaleDateString("en-GB") %>
+            </p>
+        </div>
+        <br><br>
+        <%}); %>
+
+
+</body>
+
+</html>

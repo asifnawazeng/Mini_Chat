@@ -1,0 +1,47 @@
+body {
+    margin-left: 20px;
+}
+
+.chat {
+    padding: 20px;
+    background-color: blueviolet;
+    display: inline-block;
+    color: white;
+    border-radius: 16px;
+
+}
+
+
+.msg {
+    background-color: antiquewhite;
+    padding: 10px;
+    color: black;
+    border-radius: 16px;
+    border: 1px solid red;
+}
+
+.msg button {
+    border-radius: 10px;
+}
+
+.addForm {
+    padding: 10px;
+    border: 1px solid black;
+    display: inline-block;
+    background-color: blanchedalmond;
+}
+
+.addForm input {
+    padding: 10px;
+}
+
+.addForm button {
+    padding: 7px;
+    width: 100px;
+    border-radius: 16px;
+    cursor: pointer;
+}
+
+.editForm textarea {
+    padding-left: 10px;
+}
