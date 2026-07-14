@@ -3,8 +3,10 @@ const app = express();
 const path = require("path")
 const methodOverride = require("method-override")
 const mongoose = require("mongoose");
+const ExpressError = require("./ExpressError.js");
 
 const Chat = require("./models/chat");
+const { nextTick } = require("process");
 
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
@@ -23,7 +25,7 @@ main()
     });
 
 async function main() {
-    await mongoose.connect("mongodb://127.0.0.1:27017/whatsapp");
+    await mongoose.connect("mongodb://127.0.0.1:27017/fakewhatsapp");
 }
 
 // index route
@@ -57,6 +59,16 @@ app.post("/chats", (req, res) => {
     res.redirect("/chats");
 });
 
+// New route show
+app.get("/chats/:id", async (req, res, next) => {
+    let { id } = req.params;
+    const chat = await Chat.findById(id);
+    if (!chat) {
+        return next(new ExpressError(500, "chat not found"));
+    }
+    res.render("edit.ejs", { chat });
+});
+
 // edit route
 app.get("/chats/:id/edit", async (req, res) => {
     let { id } = req.params;
@@ -85,6 +97,11 @@ app.get("/", (req, res) => {
     res.send("Welcome to Home Page");
 });
 
+// error handling middleware 
+app.use((err, req, res, next) => {
+    let { status = 500, message } = err;
+    res.status(status).send(message);
+});
 
 app.listen(3000, () => {
     console.log("server is running on port 3000");

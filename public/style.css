@@ -45,3 +45,7 @@ body {
 .editForm textarea {
     padding-left: 10px;
 }
+
+form button:hover {
+    cursor: pointer;
+}
