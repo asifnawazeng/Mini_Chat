@@ -4,11 +4,11 @@ const chatSchema = new mongoose.Schema(
     {
         from: {
             type: String,
-            require: true
+            required: true
         },
         to: {
             type: String,
-            require: true
+            required: true
         },
         msg: {
             type: String,
